@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi Lab — Mac용 무선 네트워크 진단 도구</title>
+<meta name="description" content="Mac용 Wi-Fi Toolkit과 Roaming Monitor 공식 다운로드. Wi-Fi 신호, 로밍, 인터넷 속도와 iPerf3를 측정하세요. Wi-Fi diagnostics and roaming tests for macOS.">
+<link rel="canonical" href="https://geminish77.github.io/">
+<link rel="icon" href="AppIcon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wi-Fi Lab — Wi-Fi Toolkit &amp; Roaming Monitor for Mac">
+<meta property="og:description" content="Mac용 무선랜 진단 도구 두 가지를 만나보세요. Download Wi-Fi Toolkit and Roaming Monitor for macOS.">
+<meta property="og:url" content="https://geminish77.github.io/">
+<meta property="og:image" content="https://geminish77.github.io/toolkit-dashboard.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#101f2b;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Arial,sans-serif;word-break:keep-all;letter-spacing:-.025em}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:0;padding:0;letter-spacing:inherit}
+a:hover,button:hover{opacity:.78}a:focus-visible,button:focus-visible{outline:3px solid #32cdb7;outline-offset:3px}
+.wrap{width:min(1160px,89%);margin:auto}.row,header .wrap,nav,.lang,.btn,.brand,.line,.links,footer .wrap{display:flex;align-items:center;gap:12px}
+header{background:white}header .wrap,footer .wrap,.line{justify-content:space-between}header .wrap{height:76px}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1px;gap:9px}
+.brand svg{width:38px;height:38px}nav{gap:34px;font-size:15px;font-weight:600;color:#2f3d48}nav a{display:flex;align-items:center;gap:5px}
+.lang{background:#eef2f3;border-radius:10px;padding:4px;gap:1px;font-size:13px;font-weight:650}.lang button{padding:4px 12px;border-radius:7px;color:#65737d}.lang [aria-pressed=true]{background:white;box-shadow:0 1px 5px #132d4421;color:#0d2531}
+.hero{background:#071b28;color:white;overflow:hidden;position:relative}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:440px;padding:52px 0}
+#map{position:absolute;width:70%;right:-7%;top:50%;transform:translateY(-50%);pointer-events:none}
+.copy{position:relative;z-index:1;width:53%}
+.eyebrow{color:#53e1c8;font-size:12px;font-weight:700;letter-spacing:2.2px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:27px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.3vw,62px);font-weight:760;line-height:1.16;letter-spacing:-.057em;margin:18px 0 16px}
+h1 em{color:#48e0c2;font-style:normal}
+.copy p{font-size:17px;color:#c3d1d9;line-height:1.65;max-width:465px}
+.btn{background:#102837;color:white;display:inline-flex;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;font-size:15px;font-weight:650;line-height:1.35}
+.btn svg,.links svg,nav svg,.preview svg{width:18px;height:18px}
+.hero .btn{background:#ff962f;color:#101f2b;margin-top:26px;padding:14px 24px}
+#apps{padding:42px 0 34px}
+h2{font-size:30px;letter-spacing:-.045em;line-height:1.25}
+.meta{font-size:14px;color:#546673;font-weight:500;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+article{padding:27px 29px 0;background:white;border:1px solid #dce3e6;border-radius:20px;box-shadow:0 4px 12px #0b344105;overflow:hidden;display:flex;flex-direction:column;--tone:#008570;--light:#e4f7f3}
+article:first-child{--tone:#ae5300;--light:#fff0df}
+.icon{width:58px;height:58px;flex:none}
+h3{font-size:clamp(22px,2vw,29px);letter-spacing:-.04em;line-height:1.15}
+.ver{color:#586a76;font:12px ui-monospace,monospace;background:#f3f6f7;border:1px solid #e4e9ec;padding:4px 8px;border-radius:7px}
+.desc{margin:14px 0;color:#475865;font-size:16px;min-height:52px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:23px}
+.tags span{font-weight:600;color:var(--tone);background:var(--light);font-size:12px;border-radius:6px;padding:4px 10px;letter-spacing:0}
+.links{gap:20px;margin-top:auto;flex-wrap:wrap}
+.links a:nth-child(2),.preview,.help a{font-size:14px;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.links a:nth-child(2){color:#495f6d}.preview{margin-left:auto;color:var(--tone)}
+.shot{display:block;width:calc(100% + 58px);margin:24px -29px 0;background:linear-gradient(135deg,var(--light),#f3f6f6);padding:21px 28px 0;overflow:hidden;height:145px;text-align:left}
+.shot img{display:block;width:100%;border-radius:10px 10px 0 0;box-shadow:0 5px 18px #10283717}article+article .shot img{border-radius:10px}
+.help{padding:4px 0 52px}.help h2{margin-bottom:18px;font-size:25px}details{background:white;border:1px solid #dce3e6;border-radius:13px;margin:9px 0;padding:0 22px}
+summary{padding:17px 0;cursor:pointer;font-weight:650;list-style:none}summary:after{float:right;content:"+";color:#007b67;font-size:19px}details[open] summary:after{content:"−"}summary::-webkit-details-marker{display:none}
+details p{color:#435765;margin:0 0 16px;max-width:850px}details a{color:#007661;margin:0 20px 16px 0;text-decoration:underline}
+footer{border-top:1px solid #dfe5e7;color:#566775;font-size:14px;padding:25px 0}
+dialog{width:min(1080px,95vw);padding:18px;border:none;border-radius:18px;color:#102837}dialog::backdrop{background:#001523ad}dialog img{width:100%;max-height:74vh;object-fit:contain;display:block;margin:10px auto}dialog button{font-size:24px;padding:0 10px}
+:lang(en){word-break:normal}html[lang=en] h1{font-size:clamp(40px,4vw,57px)}
+@media(max-width:1150px){.wrap{width:93%}.links{gap:13px}.preview{margin-left:0}article{padding:20px 20px 0}.shot{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px}.copy p{max-width:390px}.hero .wrap{min-height:390px}.grid{gap:16px}.icon{width:46px;height:46px}}
+@media(max-width:925px){.grid{grid-template-columns:1fr}.preview{margin-left:auto}.desc{min-height:0}.shot{height:auto;max-height:185px}.copy p{font-size:15px;width:92%}.hero .wrap{padding:35px 0;min-height:350px}nav{gap:15px}#map{right:-10%}.copy{width:55%}}
+@media(max-width:700px){.wrap{width:89%}nav{display:none}header .wrap{height:64px}.brand{font-size:21px}.brand svg{width:34px}.hero .wrap{display:block;padding:38px 0 0}.copy{width:100%}.copy p{width:100%}h1,html[lang=en] h1{font-size:clamp(32px,8.5vw,44px)}#map{display:block;position:relative;transform:none;width:117%;right:9%;margin:-5% 0 -3%}.hero .btn{margin-top:18px}.eyebrow{font-size:10px}.meta{font-size:12px}#apps>.line{display:block}h2{font-size:26px;margin-bottom:6px}#apps{padding-top:28px}.grid{margin-top:14px}.links{gap:12px}.preview{margin-left:0}.links .btn{width:100%}.links a:nth-child(2){margin-right:auto}article .row{gap:7px}.desc{font-size:15px}.ver{padding:3px 4px;font-size:10px}h3{font-size:20px}.icon{width:41px;height:41px}.shot{height:auto;padding:15px;max-height:135px;margin-top:16px}article{padding:16px 16px 0}.shot{width:calc(100% + 32px);margin-left:-16px}.tags{gap:4px;margin-bottom:15px}.tags span{font-size:11px;padding:3px 7px}footer .wrap{flex-wrap:wrap}.help{font-size:14px}}
+
+.modes{display:flex;align-items:center;gap:3px;padding:4px;background:#edf2f4;border-radius:10px;margin:20px 0 0}
+.modes button{flex:1;font-size:13px;font-weight:600;white-space:nowrap;padding:7px 2px;border-radius:7px;color:#465967}
+.modes button[aria-pressed=true]{background:#006e60;color:#fff}
+.modes[hidden]{display:none}
+article .shot{margin-top:12px;height:200px;max-height:none;padding-top:15px;display:flex;align-items:flex-start}
+article+article .shot{align-items:center;padding-bottom:15px}
+article .shot img{flex-shrink:0}
+.sample{font-size:13px;color:#516572;line-height:1.5;margin:20px 0 0;min-height:43px;display:flex;align-items:center}
+dialog .modes{max-width:580px;margin:5px auto 10px}
+dialog img{max-height:66vh}
+@media(max-width:700px){.modes button{font-size:11px}.modes{gap:2px}.modes button:first-child{flex:1.4}article .shot{height:150px}article+article .shot{height:auto}}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<a class="brand" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#092432"/><g fill="none" stroke-linecap="round" stroke-width="3.4"><path d="M7 15Q20 3 33 15" stroke="#50e8c9"/><path d="M12 20Q20 12.5 28 20" stroke="#50e8c9"/><path d="M17 25Q20 22 23 25" stroke="#ff993e"/></g><circle cx="20" cy="30" r="1.9" fill="#ff993e"/></svg>Wi-Fi Lab</a>
+<nav><a href="#apps" data-i="apps"></a><a href="#install" data-i="guide"></a><a href="https://github.com/geminish77">GitHub <i data-icon="out"></i></a></nav>
+<div class="lang"><button id="ko">한국어</button><button id="en">EN</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="copy"><div class="eyebrow">WI-FI TOOLS FOR MAC</div>
+<h1 data-i="title"></h1><p data-i="intro"></p>
+<a class="btn" href="#apps"><span data-i="cta"></span><i data-icon="arrow"></i></a></div>
+<canvas id="map" width="1620" height="900" aria-hidden="true"></canvas>
+</div></section>
+<section class="wrap" id="apps"><div class="line"><h2 data-i="apps"></h2><div class="row meta">macOS 14+　 /　 Apple Silicon &amp; Intel</div></div>
+<div class="grid">
+<article>
+<div class="line"><div class="row"><img class="icon" src="AppIcon.png" alt=""><h3>Wi-Fi Toolkit</h3></div><span class="ver">v2.3.0</span></div>
+<p class="desc" data-i="tool"></p><div class="tags"><span>RSSI / SNR</span><span>Ping</span><span>Speed Test</span><span>iPerf3</span></div>
+<div class="links"><a class="btn" href="https://github.com/geminish77/WiFiToolkit/releases/download/v2.3.0/WiFiToolkit-2.3.0-macOS-universal.zip"><i data-icon="down"></i><span data-i="zip"></span></a><a href="https://github.com/geminish77/WiFiToolkit">GitHub <i data-icon="out"></i></a><button class="preview" data-i="preview"></button></div>
+<div class="modes" role="group" aria-label="Wi-Fi Toolkit"></div><button class="shot"><img src="toolkit-dashboard.png" alt="Wi-Fi Toolkit"></button></article>
+<article>
+<div class="line"><div class="row"><svg class="icon" viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="14" fill="#00a58c"/><g stroke="white" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 23h29l-7-7m7 7-7 7M45 37H16l7-7m-7 7 7 7"/></g></svg><h3>Roaming Monitor</h3></div><span class="ver">v1.2.1</span></div>
+<p class="desc" data-i="roam"></p><div class="tags"><span>BSSID</span><span>ICMP</span><span>UDP Echo</span><span>Packet Loss</span></div>
+<div class="links"><a class="btn" href="https://github.com/geminish77/RoamingMonitor/raw/refs/heads/main/dist/RoamingMonitor-1.2.1-universal.pkg"><i data-icon="down"></i><span data-i="pkg"></span></a><a href="https://github.com/geminish77/RoamingMonitor">GitHub <i data-icon="out"></i></a><button class="preview" data-i="preview"></button></div>
+<p class="sample" data-i="roamExample"></p><button class="shot"><img src="roaming-demo.png" alt="Roaming Monitor"></button></article>
+</div></section>
+<section class="wrap help" id="install"><h2 data-i="guide"></h2>
+<details open><summary data-i="q1"></summary><p data-i="a1"></p><a id="wi" href="https://github.com/geminish77/WiFiToolkit#설치">Wi-Fi Toolkit ↗</a><a id="ro" href="https://github.com/geminish77/RoamingMonitor#터미널-한-줄로-설치하기-권장">Roaming Monitor ↗</a></details>
+<details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+<details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+</section></main>
+<footer><div class="wrap"><b>Wi-Fi Lab　/　geminish77</b><a href="https://github.com/geminish77">GitHub ↗</a></div></footer>
+<dialog><div class="line"><b></b><button aria-label="Close">×</button></div><div class="modes" role="group" aria-label="Wi-Fi Toolkit"></div><img alt=""><small data-i="example"></small></dialog>
+<script>
+const strings={
+roamExample:['로밍 전후 비교 예시 · AP가 바뀌면서 신호가 12 dB 강해졌습니다.','Walk test example · Signal improved by 12 dB after the AP switch.'],
+apps:['앱 다운로드','Download apps'],guide:['설치 안내','Installation'],
+title:['맥에서 확인하는<br><em>Wi-Fi 품질과 로밍</em>','See how your Mac<br><em>connects and roams</em>'],
+intro:['신호 세기부터 이동 중 끊김까지, 두 가지 Mac용 앱으로 무선 네트워크를 직접 진단하세요.','Check signal strength, test throughput and track connection drops as you move between access points.'],
+cta:['앱 둘러보기','Explore the apps'],
+tool:['무선 대시보드에서 신호를 확인하고 로밍을 기록하세요. 인터넷 속도와 iPerf3 로컬 측정 결과를 비교할 수 있습니다.','Check Wi-Fi health, compare internet speed with local iPerf3 throughput, and monitor roaming in one app.'],
+roam:['이동 중 맥이 어느 AP로 전환했는지 확인하고, 그 순간의 신호 변화와 패킷 손실을 시간순으로 살펴보세요.','Walk between access points and see when your Mac switches BSSIDs. Compare each switch with signal changes and packet loss.'],
+zip:['ZIP 다운로드','Download ZIP'],pkg:['PKG 다운로드','Download PKG'],preview:['화면 보기','Preview'],example:['예시 데이터로 표시한 앱 화면입니다.','App screenshot with sample data.'],
+q1:['Mac에 어떻게 설치하나요?','How do I install the apps?'],
+a1:['Wi-Fi Toolkit은 ZIP을 풀고 앱을 응용 프로그램 폴더로 옮기세요. Roaming Monitor는 PKG를 열고 설치 안내를 따르세요. 두 배포본 모두 Apple 공증을 받지 않아 macOS에서 실행을 차단할 수 있습니다. 이 경우 아래 GitHub 안내에 따라 Mac에서 직접 빌드할 수 있습니다.','Unzip Wi-Fi Toolkit and move the app to Applications. For Roaming Monitor, open the PKG and follow the installer. Neither download is notarized by Apple, so macOS may block it. Follow the GitHub guides below to build locally instead.'],
+q2:['어떤 앱을 선택하면 좋을까요?','Which app should I choose?'],
+a2:['신호와 속도, 로밍을 함께 확인하려면 Wi-Fi Toolkit 하나로 충분합니다. 이동 경로에서 AP 전환 시점과 통신 중단을 기록하는 데 집중하려면 Roaming Monitor를 선택하세요.','Choose Wi-Fi Toolkit for diagnostics, throughput tests and roaming. Choose Roaming Monitor for dedicated walk tests and interruption analysis. The apps primarily use Korean labels.'],
+q3:['SSID와 BSSID가 보이지 않아요.','Why are the SSID and BSSID missing?'],
+a3:['시스템 설정의 개인정보 보호 및 보안에서 위치 서비스를 열고 사용 중인 앱의 권한을 확인하세요.','In System Settings, open Privacy & Security, then Location Services. Check access for the app you are using.']}
+const $=s=>document.querySelector(s)
+function icon(n){return '<svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#'+n+'"/></svg>'}
+document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+const modal=$('dialog')
+const screens=[
+ ['dashboard','무선 대시보드','Dashboard'],
+ ['roaming','로밍','Roaming'],
+ ['speed','인터넷 속도','Internet'],
+ ['iperf','iPerf','iPerf']
+]
+let active=0
+function switchView(index){
+ active=index
+ const [id,ko,en]=screens[index]
+ const label='Wi-Fi Toolkit 2.3.0 · '+(document.documentElement.lang==='en'?en:ko)
+ const img=$('article .shot img')
+ img.src='toolkit-'+id+'.png'
+ img.alt=label
+ document.querySelectorAll('.modes').forEach(group=>{
+   Array.from(group.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ })
+ if(modal.open&&!modal.querySelector('.modes').hidden)showImage(img)
+}
+function showImage(img){
+ const big=modal.querySelector('img')
+ big.src=img.src;big.alt=img.alt;modal.querySelector('b').textContent=img.alt
+}
+function lang(en){
+ document.querySelectorAll('.modes').forEach(group=>{
+   group.replaceChildren(...screens.map((v,i)=>{
+     const b=document.createElement('button')
+     b.textContent=v[en?2:1];b.onclick=()=>switchView(i)
+     return b
+   }))
+ })
+ document.documentElement.lang=en?'en':'ko';document.title='Wi-Fi Lab — '+(en?'Wi-Fi tools for Mac':'Mac용 무선 네트워크 진단 도구')
+ document.querySelectorAll('[data-i]').forEach(n=>n.innerHTML=(n.classList.contains('preview')?icon('zoom'):'')+strings[n.dataset.i][+en])
+ switchView(active);$('#ko').setAttribute('aria-pressed',!en);$('#en').setAttribute('aria-pressed',en)
+ $('#wi').hash=en?'english':'설치';$('#ro').hash=en?'installation':'터미널-한-줄로-설치하기-권장'
+}
+for(const id of ['ko','en'])$('#'+id).onclick=()=>{lang(id==='en');history.replaceState({},'',location.pathname+'?lang='+id+location.hash)}
+lang(new URLSearchParams(location.search).get('lang')==='en')
+document.querySelectorAll('article').forEach((card,i)=>{
+ card.querySelectorAll('.preview,.shot').forEach(btn=>btn.onclick=()=>{
+   modal.querySelector('.modes').hidden=i!==0
+   showImage(card.querySelector('.shot img'));modal.showModal()
+ })
+})
+modal.querySelector('[aria-label="Close"]').onclick=()=>modal.close()
+modal.addEventListener('keydown',e=>{
+ if(!modal.querySelector('.modes').hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();switchView((active+(e.key==='ArrowLeft'?3:1))%4)
+ }
+})
+</script>
+<script src="signal.js"></script>
+</html>
